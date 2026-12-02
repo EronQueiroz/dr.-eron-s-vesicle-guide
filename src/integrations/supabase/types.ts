@@ -17,17 +17,18 @@ export type Database = {
       google_places_cache: {
         Row: {
           fetched_at: string
-          payload: Json
+          payload: NonNullable<Json>
           place_id: string
         }
+        ComputedFields: never
         Insert: {
           fetched_at?: string
-          payload: Json
+          payload: NonNullable<Json>
           place_id: string
         }
         Update: {
           fetched_at?: string
-          payload?: Json
+          payload?: NonNullable<Json>
           place_id?: string
         }
         Relationships: []
