@@ -162,7 +162,7 @@ const JSON_LD_SCHEMA = {
       aggregateRating: {
         "@type": "AggregateRating",
         ratingValue: "5",
-        reviewCount: "81",
+        reviewCount: "89",
         bestRating: "5",
         worstRating: "1",
       },
