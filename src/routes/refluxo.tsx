@@ -9,7 +9,7 @@ import formal1200 from "@/assets/dr-eron-formal-1200.webp.asset.json";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import ilustracao from "@/assets/refluxo-ilustracao.jpg";
 import comparativoEnviado from "@/assets/refluxo-comparativo-enviado.png.asset.json";
-import { WA_AVALIACAO, WA_VALORES, trackWhatsApp, waLink } from "@/lib/refluxo-config";
+import { WA_AVALIACAO, trackWhatsApp, waLink } from "@/lib/refluxo-config";
 
 const TITLE = "Refluxo em Brasília: Tratamento e Cirurgia | Dr. Eron Queiroz";
 const DESCRIPTION =
@@ -642,46 +642,6 @@ function RefluxoPage() {
             </p>
           </Section>
         )}
-
-        {/* 10. Custo */}
-        <Section tone="cool">
-          <H2>Quanto custa a cirurgia de refluxo?</H2>
-          <P>
-            O valor da cirurgia de refluxo varia conforme a técnica, o hospital e a necessidade de corrigir hérnia de hiato no mesmo procedimento. Depois da consulta e dos exames, o paciente recebe um orçamento detalhado antes de qualquer decisão.
-          </P>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl bg-card p-6 md:p-8">
-              <h3 className="text-xl">O que compõe o investimento</h3>
-              <CheckList
-                items={[
-                  "Honorários da equipe cirúrgica",
-                  "Anestesia",
-                  "Custos hospitalares (centro cirúrgico, internação, materiais)",
-                  "Exames pré-operatórios",
-                  "Material específico, quando a técnica for robótica",
-                ]}
-              />
-              <P>
-                Para quem tem plano de saúde, anestesia e custos hospitalares são cobertos pelo plano, conforme a cobertura de cada um. Apenas os honorários da equipe cirúrgica são cobrados à parte.
-              </P>
-            </div>
-            <div className="rounded-2xl bg-card p-6 md:p-8">
-              <h3 className="text-xl">Formas de atendimento</h3>
-              <CheckList
-                items={[
-                  "Particular",
-                  "Seguros internacionais: Cigna, no Hospital DF Star e no Sírio-Libanês; Allianz, no Sírio-Libanês e no Hospital Brasília",
-                  "Reembolso pelo plano de saúde",
-                ]}
-              />
-            </div>
-          </div>
-          <div className="mt-10">
-            <WaButton href={WA_VALORES} origem="secao_valores" variant="outline">
-              Solicitar informações sobre valores
-            </WaButton>
-          </div>
-        </Section>
 
         {/* 11. FAQ */}
         <Section tone="white">
