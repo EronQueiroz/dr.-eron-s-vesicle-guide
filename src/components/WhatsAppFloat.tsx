@@ -12,9 +12,11 @@ declare global {
 export function WhatsAppFloat({
   href = DEFAULT_WHATSAPP_URL,
   pagina,
+  preserveHref = false,
 }: {
   href?: string;
   pagina?: string;
+  preserveHref?: boolean;
 } = {}) {
   const [visible, setVisible] = useState(false);
 
@@ -31,6 +33,9 @@ export function WhatsAppFloat({
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Falar pelo WhatsApp com a equipe do Dr. Eron Queiroz"
+      onClickCapture={(event) => {
+        if (preserveHref) event.currentTarget.href = href;
+      }}
       onClick={() => {
         if (typeof window !== "undefined") {
           window.dataLayer = window.dataLayer || [];

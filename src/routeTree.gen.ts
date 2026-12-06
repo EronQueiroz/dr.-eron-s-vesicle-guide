@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as RefluxoRouteImport } from './routes/refluxo'
+import { Route as HerniaRouteImport } from './routes/hernia'
 import { Route as IndexRouteImport } from './routes/index'
 
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -23,6 +24,11 @@ const RefluxoRoute = RefluxoRouteImport.update({
   path: '/refluxo',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HerniaRoute = HerniaRouteImport.update({
+  id: '/hernia',
+  path: '/hernia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -31,30 +37,34 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/hernia': typeof HerniaRoute
   '/refluxo': typeof RefluxoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/hernia': typeof HerniaRoute
   '/refluxo': typeof RefluxoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/hernia': typeof HerniaRoute
   '/refluxo': typeof RefluxoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/refluxo' | '/sitemap.xml'
+  fullPaths: '/' | '/hernia' | '/refluxo' | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/refluxo' | '/sitemap.xml'
-  id: '__root__' | '/' | '/refluxo' | '/sitemap.xml'
+  to: '/' | '/hernia' | '/refluxo' | '/sitemap.xml'
+  id: '__root__' | '/' | '/hernia' | '/refluxo' | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HerniaRoute: typeof HerniaRoute
   RefluxoRoute: typeof RefluxoRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RefluxoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hernia': {
+      id: '/hernia'
+      path: '/hernia'
+      fullPath: '/hernia'
+      preLoaderRoute: typeof HerniaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HerniaRoute: HerniaRoute,
   RefluxoRoute: RefluxoRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
 }

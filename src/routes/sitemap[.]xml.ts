@@ -17,9 +17,13 @@ export const Route = createFileRoute("/sitemap.xml")({
         const entries: SitemapEntry[] = [
           {
             path: "/",
-            lastmod: new Date().toISOString().slice(0, 10),
             changefreq: "weekly",
             priority: "1.0",
+          },
+          {
+            path: "/hernia",
+            changefreq: "weekly",
+            priority: "0.9",
           },
         ];
 
