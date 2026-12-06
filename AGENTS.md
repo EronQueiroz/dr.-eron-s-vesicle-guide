@@ -1,3 +1,3 @@
 # Architecture
 
-- Host-specific specialty homepages use TanStack Router `rewrite` through `src/lib/host-rewrite.ts`; keep routing server-rendered and redirect-free so metadata and the root vesícula JSON-LD match the request host.
+- Host-specific specialty homepages use TanStack Router `rewrite` through `src/lib/host-rewrite.ts`; global request middleware in `src/start.ts` issues canonical-host 301 redirects before SSR, preserving query strings and leaving preview hosts untouched.

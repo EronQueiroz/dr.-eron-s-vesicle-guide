@@ -1,10 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 
-const BASE_URL = "https://vesicula.dreronqueiroz.com.br";
-
 interface SitemapEntry {
-  path: string;
+  url: string;
   lastmod?: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
@@ -16,12 +14,17 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const entries: SitemapEntry[] = [
           {
-            path: "/",
+            url: "https://vesicula.dreronqueiroz.com.br/",
             changefreq: "weekly",
             priority: "1.0",
           },
           {
-            path: "/hernia",
+            url: "https://refluxo.dreronqueiroz.com.br/",
+            changefreq: "weekly",
+            priority: "0.9",
+          },
+          {
+            url: "https://hernia.dreronqueiroz.com.br/",
             changefreq: "weekly",
             priority: "0.9",
           },
@@ -30,7 +33,7 @@ export const Route = createFileRoute("/sitemap.xml")({
         const urls = entries.map((e) =>
           [
             `  <url>`,
-            `    <loc>${BASE_URL}${e.path}</loc>`,
+            `    <loc>${e.url}</loc>`,
             e.lastmod ? `    <lastmod>${e.lastmod}</lastmod>` : null,
             e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
             e.priority ? `    <priority>${e.priority}</priority>` : null,

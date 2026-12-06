@@ -22,6 +22,7 @@ import { WA_AVALIACAO, trackWhatsApp, waLink } from "@/lib/refluxo-config";
 const TITLE = "Refluxo em Brasília: Tratamento e Cirurgia | Dr. Eron Queiroz";
 const DESCRIPTION =
   "Azia frequente, regurgitação ou tosse por refluxo? Entenda sintomas, diagnóstico e quando a cirurgia é indicada. Dr. Eron Queiroz, Brasília-DF.";
+const CANONICAL = "https://refluxo.dreronqueiroz.com.br/";
 
 // Ative quando o conteúdo for confirmado (revisão médica / data de atualização).
 const REVIEW_INFO: { date: string } | null = null;
@@ -46,7 +47,7 @@ const faq = [
 
 const physician = {
   "@type": "Physician",
-  "@id": "#dr-eron-queiroz",
+  "@id": `${CANONICAL}#dr-eron-queiroz`,
   name: "Dr. Eron Barbosa de Queiroz",
   medicalSpecialty: "Surgical",
   description: "Cirurgião do Aparelho Digestivo · CRM-DF 26024 · RQE 17127 e 17279",
@@ -72,16 +73,18 @@ const JSON_LD = {
   "@graph": [
     {
       "@type": "MedicalWebPage",
+      "@id": `${CANONICAL}#webpage`,
+      url: CANONICAL,
       name: TITLE,
       description: DESCRIPTION,
       inLanguage: "pt-BR",
-      about: { "@id": "#drge" },
-      author: { "@id": "#dr-eron-queiroz" },
+      about: { "@id": `${CANONICAL}#drge` },
+      author: { "@id": `${CANONICAL}#dr-eron-queiroz` },
     },
     physician,
     {
       "@type": "MedicalCondition",
-      "@id": "#drge",
+      "@id": `${CANONICAL}#drge`,
       name: "Doença do refluxo gastroesofágico (DRGE)",
       alternateName: "Gastroesophageal reflux disease",
       signOrSymptom: [
@@ -106,8 +109,8 @@ const JSON_LD = {
     {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Dr. Eron Queiroz", item: "/" },
-        { "@type": "ListItem", position: 2, name: "Refluxo (DRGE)", item: "/refluxo" },
+        { "@type": "ListItem", position: 1, name: "Dr. Eron Queiroz", item: "https://vesicula.dreronqueiroz.com.br/" },
+        { "@type": "ListItem", position: 2, name: "Refluxo (DRGE)", item: CANONICAL },
       ],
     },
   ],
@@ -120,12 +123,14 @@ export const Route = createFileRoute("/refluxo")({
       { name: "description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
+      { property: "og:url", content: CANONICAL },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESCRIPTION },
     ],
     links: [
+      { rel: "canonical", href: CANONICAL },
       {
         rel: "preload",
         as: "image",

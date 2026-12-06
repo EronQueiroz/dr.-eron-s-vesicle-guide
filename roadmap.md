@@ -7,3 +7,10 @@
 - [x] Implementar a escolha SSR por host para hérnia e refluxo, sem redirecionamentos.
 - [x] Trocar somente o fundo do FAQ do refluxo para creme.
 - [x] Verificar textos, links, roteamento, desktop e celular.
+
+# Endereços canônicos dos domínios
+
+- [x] Adicionar redirecionamentos SSR 301 com preservação da query string e exceção dos previews.
+- [x] Atualizar canonical, og:url e JSON-LD do refluxo.
+- [x] Atualizar o link de refluxo na página de hérnia e os três endereços do sitemap.
+- [x] Executar os testes de host e conferir os redirecionamentos e metadados renderizados.

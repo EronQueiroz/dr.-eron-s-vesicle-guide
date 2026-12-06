@@ -284,7 +284,7 @@ function HerniaPage() {
             <p className="text-lg leading-relaxed text-foreground/85">
               A hérnia de hiato é diferente. Ela fica dentro do tórax, não forma caroço e está ligada ao refluxo.{" "}
               <a
-                href="https://vesicula.dreronqueiroz.com.br/refluxo"
+                href="https://refluxo.dreronqueiroz.com.br/"
                 className="font-semibold text-primary underline underline-offset-4"
               >
                 Veja a página sobre refluxo.
