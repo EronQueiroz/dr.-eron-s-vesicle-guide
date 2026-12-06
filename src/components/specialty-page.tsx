@@ -147,6 +147,7 @@ export function Hero({
   whatsappHref,
   onTrack,
   highlights,
+  reviewsBadge,
   preserveHref = false,
 }: {
   title: string;
@@ -155,6 +156,7 @@ export function Hero({
   whatsappHref: string;
   onTrack: (origem: string) => void;
   highlights: string[];
+  reviewsBadge?: ReactNode;
   preserveHref?: boolean;
 }) {
   return (
@@ -182,6 +184,7 @@ export function Hero({
               Entender os sintomas
             </a>
           </div>
+          {reviewsBadge}
           <p className="hero-rise hero-rise-5 mt-8 text-base leading-relaxed text-primary-foreground/75">
             Dr. Eron Barbosa de Queiroz · Cirurgião do Aparelho Digestivo · CRM-DF 26024 · RQE 17127 e 17279 · Lago Sul, Brasília
           </p>

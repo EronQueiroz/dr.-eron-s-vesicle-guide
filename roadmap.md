@@ -14,3 +14,10 @@
 - [x] Atualizar canonical, og:url e JSON-LD do refluxo.
 - [x] Atualizar o link de refluxo na página de hérnia e os três endereços do sitemap.
 - [x] Executar os testes de host e conferir os redirecionamentos e metadados renderizados.
+
+# Avaliações do Google nas três páginas
+
+- [x] Extrair a seção e o selo de avaliações sem mudar a aparência normal da vesícula.
+- [x] Carregar e exibir os mesmos dados em hérnia e refluxo, ocultando os blocos sem dados.
+- [x] Testar as regras de exibição e conferir desktop, celular e SSR.
+- [x] Manter o JSON-LD da vesícula inalterado para não ampliar o carregamento global de dados.

@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import {
   AlertTriangle,
   Clock,
-  Star,
   ShieldCheck,
   ClipboardList,
   Users,
@@ -25,7 +24,8 @@ import { FaqAccordion } from "@/components/FaqAccordion";
 import { Reveal } from "@/components/Reveal";
 import { YouTubeFacade } from "@/components/YouTubeFacade";
 import { OrganicBg } from "@/components/OrganicBg";
-import { getGoogleReviews, type GooglePlacesData, type GoogleReview } from "@/lib/google-reviews.functions";
+import { GoogleRatingBadge, GoogleReviewsSection } from "@/components/google-reviews";
+import { getGoogleReviews, type GooglePlacesData } from "@/lib/google-reviews.functions";
 
 const SITE_URL = "https://vesicula.dreronqueiroz.com.br";
 const PAGE_TITLE = "Cirurgia de Vesícula em Brasília | Dr. Eron Queiroz";
@@ -34,7 +34,7 @@ const PAGE_DESCRIPTION =
 
 export const Route = createFileRoute("/")({
   component: Index,
-  loader: () => getGoogleReviews(),
+  loader: () => getGoogleReviews().catch(() => null),
   head: () => ({
     meta: [
       { title: PAGE_TITLE },
@@ -147,22 +147,9 @@ const recoveryTimeline = [
   },
 ];
 
-const testimonials = [
-  {
-    name: "Elaine Martins",
-    text: "Gratidão imensa ao Dr. Eron. Ele foi extremamente atencioso, gentil e cuidadoso comigo antes, durante e após a cirurgia de retirada da vesícula. Tranquilizou meu esposo, prestando informações a todo momento. E a cicatrização dos pontos da cirurgia ficou perfeita.",
-  },
-  {
-    name: "Ivanice Cunha Nunes",
-    text: "Excelente médico! Com excelente equipe! Foi a pessoa certa na hora certa quando precisei tratar-me com pedras na vesícula. Olhar amplo, acolhedor e simpático! Recomendo, agradecida e feliz!",
-  },
-  {
-    name: "Laura Isabel Furtado",
-    text: "Ele fez a cirurgia da remoção da minha vesícula. É um dos melhores médicos que conheci. Gostaria que todos fossem como ele. Recomendo muito!",
-  },
-];
-
 function Index() {
+  const data = Route.useLoaderData();
+
   return (
     <>
       <ReadingProgress />
@@ -170,7 +157,7 @@ function Index() {
 
       <main className="bg-background text-foreground">
         {/* SEÇÃO 1 — HERO editorial (navy profundo, tipografia serifada, dourado discreto) */}
-        <HeroSection />
+        <HeroSection data={data} />
 
         {/* SEÇÃO VÍDEO */}
         <section className="bg-background">
@@ -606,30 +593,7 @@ function Index() {
         </section>
 
         {/* SEÇÃO 9 — Depoimentos */}
-        <section className="cv-auto">
-          <Reveal className="mx-auto max-w-6xl px-6 py-20 lg:px-8 md:py-28">
-            <div className="text-center">
-              <p className="eyebrow mb-4">Avaliações</p>
-              <h2 className="text-[1.65rem] font-extrabold text-primary sm:text-3xl md:text-[2.1rem]">
-                O que dizem os pacientes
-              </h2>
-              <ReviewsHeader />
-            </div>
-
-            <ReviewsGrid />
-
-            <div className="mt-10 text-center">
-              <a
-                href="https://search.google.com/local/reviews?placeid=ChIJcTY0vxKTcQ0RO4RJ7UWbh5I"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
-              >
-                Ver todas as avaliações no Google
-              </a>
-            </div>
-          </Reveal>
-        </section>
+        <GoogleReviewsSection data={data} />
 
         {/* SEÇÃO 10 — FAQ */}
         <section className="cv-auto bg-muted">
@@ -784,117 +748,7 @@ function Index() {
   );
 }
 
-function StarRow({ count = 5, colorClass = "text-[#FBBF24]" }: { count?: number; colorClass?: string }) {
-  return (
-    <div className={`flex gap-0.5 ${colorClass}`} aria-label={`${count} de 5 estrelas`}>
-      {Array.from({ length: count }).map((_, i) => (
-        <Star key={i} size={18} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-      ))}
-    </div>
-  );
-}
-
-function ReviewsHeader() {
-  const data = Route.useLoaderData() as GooglePlacesData | undefined;
-  const hasLive = data && data.rating != null && data.userRatingCount != null;
-  const ratingText = hasLive
-    ? data.rating!.toFixed(1).replace(".", ",")
-    : null;
-  return (
-    <div className="mt-6 inline-flex flex-col items-center gap-2">
-      {hasLive ? (
-        <>
-          <div className="flex items-center gap-3">
-            <span className="text-3xl font-extrabold text-primary">{ratingText}</span>
-            <StarRow />
-          </div>
-          <p className="text-sm font-semibold text-foreground">
-            {data.userRatingCount} avaliações no Google
-          </p>
-        </>
-      ) : (
-        <>
-          <p className="text-sm font-extrabold tracking-wider text-foreground">EXCELENTE</p>
-          <StarRow />
-        </>
-      )}
-      <p className="mt-1 text-xs text-muted-foreground">
-        Avaliações verificadas — fonte: Google
-      </p>
-    </div>
-  );
-}
-
-function ReviewsGrid() {
-  const data = Route.useLoaderData() as GooglePlacesData | undefined;
-  const liveReviews: GoogleReview[] = (data?.reviews ?? []).filter(
-    (r) => r.text && r.text.trim().length > 0,
-  );
-
-  if (liveReviews.length > 0) {
-    return (
-      <div className="mt-12 grid gap-6 md:grid-cols-3 md:gap-8">
-        {liveReviews.map((r, idx) => (
-          <ReviewCard
-            key={`${r.authorName}-${idx}`}
-            text={r.text}
-            name={r.authorName}
-            when={r.relativePublishTimeDescription}
-            rating={r.rating}
-          />
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <div className="mt-12 grid gap-6 md:grid-cols-3 md:gap-8">
-      {testimonials.map((t) => (
-        <ReviewCard key={t.name} text={t.text} name={t.name} />
-      ))}
-    </div>
-  );
-}
-
-function ReviewCard({
-  text,
-  name,
-  when,
-  rating = 5,
-}: {
-  text: string;
-  name: string;
-  when?: string;
-  rating?: number;
-}) {
-  const stars = Math.max(1, Math.min(5, Math.round(rating)));
-  return (
-    <article className="hover-lift flex flex-col rounded-2xl border border-border bg-muted p-7 shadow-sm">
-      <div className="flex items-center justify-between">
-        <StarRow count={stars} colorClass="text-[#C9A84C]" />
-        <span
-          className="flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-muted-foreground"
-          style={{ backgroundColor: "var(--color-background)" }}
-          aria-label="Avaliação Google"
-        >
-          G
-        </span>
-      </div>
-      <p className="mt-5 flex-1 text-[15px] leading-[1.7] text-foreground/85">
-        “{text}”
-      </p>
-      <div className="mt-6 border-t border-border pt-4">
-        <p className="text-sm font-bold text-primary">{name}</p>
-        {when ? <p className="mt-0.5 text-xs text-muted-foreground">{when}</p> : null}
-      </div>
-    </article>
-  );
-}
-
-function HeroSection() {
-  const data = Route.useLoaderData() as GooglePlacesData | undefined;
-  const hasLive = !!(data && data.rating != null && data.userRatingCount != null);
-  const ratingText = hasLive ? data!.rating!.toFixed(1).replace(".", ",") : null;
+function HeroSection({ data }: { data: GooglePlacesData | null }) {
 
   return (
     <section className="hero-navy relative isolate overflow-hidden text-primary-foreground">
@@ -949,19 +803,7 @@ function HeroSection() {
           </p>
 
           {/* Selo de prova social — Google reviews ao vivo */}
-          <div className="hero-rise hero-rise-5 mt-8 inline-flex items-center gap-3 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.06] px-4 py-2 backdrop-blur-sm">
-            <span className="text-base font-bold text-gold" aria-hidden="true">★</span>
-            <span className="text-sm font-semibold tracking-wide text-primary-foreground">
-              {hasLive ? (
-                <>
-                  {ratingText} <span className="text-primary-foreground/60">·</span>{" "}
-                  {data!.userRatingCount} avaliações no Google
-                </>
-              ) : (
-                <>5,0 · avaliações verificadas no Google</>
-              )}
-            </span>
-          </div>
+          <GoogleRatingBadge data={data} />
 
           <div className="hero-rise hero-rise-5 mt-6 flex items-start gap-3 text-[13px] leading-relaxed text-primary-foreground/70 md:text-sm">
             <MapPin size={16} className="mt-0.5 flex-shrink-0 text-[var(--color-sage)]" aria-hidden="true" />

@@ -8,6 +8,7 @@ import comoAHerniaSeForma from "@/assets/como-a-hernia-se-forma.jpg.asset.json";
 import diastaseComparativo from "@/assets/diastase-comparativo.jpg.asset.json";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { GoogleRatingBadge, GoogleReviewsSection } from "@/components/google-reviews";
 import {
   CheckList,
   ClosingSection,
@@ -20,6 +21,7 @@ import {
   WaButton,
 } from "@/components/specialty-page";
 import { WA_AVALIACAO, WA_DIASTASE, trackWhatsApp } from "@/lib/hernia-config";
+import { getGoogleReviews } from "@/lib/google-reviews.functions";
 
 const TITLE = "Hérnia e Diástase em Brasília: Avaliação e Cirurgia | Dr. Eron Queiroz";
 const DESCRIPTION =
@@ -167,6 +169,7 @@ const JSON_LD = {
 };
 
 export const Route = createFileRoute("/hernia")({
+  loader: () => getGoogleReviews().catch(() => null),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -193,9 +196,17 @@ export const Route = createFileRoute("/hernia")({
     scripts: [{ type: "application/ld+json", children: JSON.stringify(JSON_LD) }],
   }),
   component: HerniaPage,
+  errorComponent: ({ error }) => (
+    <div className="p-8 text-center text-sm text-muted-foreground">{error.message}</div>
+  ),
+  notFoundComponent: () => (
+    <div className="p-8 text-center text-sm text-muted-foreground">Página não encontrada.</div>
+  ),
 });
 
 function HerniaPage() {
+  const data = Route.useLoaderData();
+
   return (
     <>
       <WhatsAppFloat href={WA_AVALIACAO} pagina="hernia" preserveHref />
@@ -206,6 +217,7 @@ function HerniaPage() {
           text="Um caroço na virilha, no umbigo ou em cima de uma cicatriz, que aparece quando você faz força e some quando deita. Às vezes dói, às vezes só incomoda. Ou uma barriga que continua alta no meio, mesmo depois de emagrecer e treinar. Aqui você entende o que é hérnia, o que é diástase e como é tomada a decisão de tratar."
           whatsappHref={WA_AVALIACAO}
           onTrack={trackWhatsApp} preserveHref
+          reviewsBadge={<GoogleRatingBadge data={data} />}
           highlights={[
             "Cirurgia robótica e videolaparoscópica",
             "Procedimentos em hospitais de referência de Brasília",
@@ -588,7 +600,10 @@ function HerniaPage() {
           hospitals="Atende no consultório do Lago Sul e realiza os procedimentos em hospitais de referência de Brasília, como o Sírio-Libanês e o DF Star, entre outros."
         />
 
-        {/* 12. FAQ */}
+        {/* 12. Avaliações */}
+        <GoogleReviewsSection data={data} variant="specialty" />
+
+        {/* 13. FAQ */}
         <Section tone="cream">
           <H2>Perguntas frequentes sobre hérnia e diástase</H2>
           <div className="mt-10">
@@ -596,7 +611,7 @@ function HerniaPage() {
           </div>
         </Section>
 
-        {/* 13. Fechamento */}
+        {/* 14. Fechamento */}
         <ClosingSection
           text="Cada hérnia e cada diástase tem um tamanho e um ritmo. Na consulta, o Dr. Eron examina, vê os exames que você já tem e explica com clareza se o caminho é acompanhar ou operar, e o que esperar da recuperação."
           whatsappHref={WA_AVALIACAO}

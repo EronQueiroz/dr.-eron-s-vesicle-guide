@@ -4,6 +4,7 @@ import portrait480 from "@/assets/dr-eron-portrait-480.webp.asset.json";
 import portrait720 from "@/assets/dr-eron-portrait-720.webp.asset.json";
 import portrait1200 from "@/assets/dr-eron-portrait-1200.webp.asset.json";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { GoogleRatingBadge, GoogleReviewsSection } from "@/components/google-reviews";
 import {
   ClosingSection,
   DoctorSection,
@@ -18,6 +19,7 @@ import {
 import ilustracao from "@/assets/refluxo-ilustracao.jpg";
 import comparativoEnviado from "@/assets/refluxo-comparativo-enviado.png.asset.json";
 import { WA_AVALIACAO, trackWhatsApp, waLink } from "@/lib/refluxo-config";
+import { getGoogleReviews } from "@/lib/google-reviews.functions";
 
 const TITLE = "Refluxo em Brasília: Tratamento e Cirurgia | Dr. Eron Queiroz";
 const DESCRIPTION =
@@ -26,9 +28,6 @@ const CANONICAL = "https://refluxo.dreronqueiroz.com.br/";
 
 // Ative quando o conteúdo for confirmado (revisão médica / data de atualização).
 const REVIEW_INFO: { date: string } | null = null;
-
-// Depoimentos reais — preencher apenas com textos aprovados. Vazio = seção oculta.
-const TESTIMONIALS: { text: string; author: string; source: string }[] = [];
 
 const faq = [
   { q: "Refluxo tem cura?", a: "O refluxo pode ser controlado na maioria dos casos. Mudanças de hábito e medicamentos resolvem os sintomas de muitas pessoas, e a cirurgia corrige o mecanismo da válvula quando há indicação. O tratamento ideal depende da causa e de cada paciente." },
@@ -117,6 +116,7 @@ const JSON_LD = {
 };
 
 export const Route = createFileRoute("/refluxo")({
+  loader: () => getGoogleReviews().catch(() => null),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -143,11 +143,19 @@ export const Route = createFileRoute("/refluxo")({
     scripts: [{ type: "application/ld+json", children: JSON.stringify(JSON_LD) }],
   }),
   component: RefluxoPage,
+  errorComponent: ({ error }) => (
+    <div className="p-8 text-center text-sm text-muted-foreground">{error.message}</div>
+  ),
+  notFoundComponent: () => (
+    <div className="p-8 text-center text-sm text-muted-foreground">Página não encontrada.</div>
+  ),
 });
 
 /* ---------- página ---------- */
 
 function RefluxoPage() {
+  const data = Route.useLoaderData();
+
   return (
     <>
       <WhatsAppFloat href={WA_AVALIACAO} pagina="refluxo" />
@@ -158,6 +166,7 @@ function RefluxoPage() {
           text="Azia que volta toda semana, queimação que acorda à noite, pigarro que não passa. Quando o refluxo vira rotina, ele merece uma avaliação cuidadosa, e não adaptação. Aqui você entende o que está acontecendo e quais caminhos de tratamento existem."
           whatsappHref={WA_AVALIACAO}
           onTrack={trackWhatsApp}
+          reviewsBadge={<GoogleRatingBadge data={data} />}
           highlights={["Cirurgia robótica e videolaparoscópica", "Atendimento no Hospital Sírio-Libanês e no DF Star"]}
         />
 
@@ -482,25 +491,8 @@ function RefluxoPage() {
           hospitals="Atende no consultório do Lago Sul e opera nos hospitais Sírio-Libanês e DF Star, em Brasília."
         />
 
-        {/* 9.1 Avaliações — oculta enquanto não houver depoimentos aprovados */}
-        {TESTIMONIALS.length > 0 && (
-          <Section tone="cream">
-            <H2>O que dizem os pacientes do Dr. Eron Queiroz</H2>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {TESTIMONIALS.map((t) => (
-                <figure key={t.author + t.text.slice(0, 12)} className="rounded-2xl bg-card p-6 shadow-sm">
-                  <blockquote className="text-lg leading-relaxed text-foreground/85">“{t.text}”</blockquote>
-                  <figcaption className="mt-4 text-base font-bold text-primary">
-                    {t.author} <span className="font-normal text-muted-foreground">· {t.source}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-            <p className="mt-6 text-base italic text-muted-foreground">
-              Relatos individuais de pacientes. Cada caso é único e os resultados dependem de fatores individuais.
-            </p>
-          </Section>
-        )}
+        {/* 9.1 Avaliações */}
+        <GoogleReviewsSection data={data} variant="specialty" />
 
         {/* 11. FAQ */}
         <Section tone="cream">
