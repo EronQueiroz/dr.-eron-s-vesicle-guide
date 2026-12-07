@@ -250,6 +250,14 @@ const JSON_LD_SCHEMA = {
         },
         {
           "@type": "Question",
+          name: "O atendimento é por convênio?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "A consulta é particular. Na cirurgia, o seu plano de saúde pode cobrir as despesas hospitalares, e os honorários da equipe cirúrgica são particulares. Emitimos relatório e recibo para você pedir o reembolso ao plano.",
+          },
+        },
+        {
+          "@type": "Question",
           name: "Posso comer normalmente depois de retirar a vesícula?",
           acceptedAnswer: {
             "@type": "Answer",

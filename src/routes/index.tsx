@@ -103,6 +103,10 @@ const faqItems = [
     a: "O Dr. Eron Queiroz realiza os procedimentos em hospitais de referência de Brasília/DF com estrutura cirúrgica de alto padrão. A definição do hospital ocorre durante a consulta, considerando perfil do paciente, complexidade do caso e preferências individuais.",
   },
   {
+    q: "O atendimento é por convênio?",
+    a: "A consulta é particular. Na cirurgia, o seu plano de saúde pode cobrir as despesas hospitalares, e os honorários da equipe cirúrgica são particulares. Emitimos relatório e recibo para você pedir o reembolso ao plano.",
+  },
+  {
     q: "Qual a diferença de fazer particular em relação ao convênio?",
     a: "No atendimento particular, o paciente tem consulta com tempo dedicado (geralmente 40 a 60 minutos), planejamento cirúrgico personalizado, contato direto com o cirurgião em todas as etapas do processo e acompanhamento pós-operatório incluído. A escolha do hospital, da equipe anestésica e do instrumental cirúrgico é feita com critério individual.",
   },
@@ -804,6 +808,10 @@ function HeroSection({ data }: { data: GooglePlacesData | null }) {
 
           {/* Selo de prova social — Google reviews ao vivo */}
           <GoogleRatingBadge data={data} />
+
+          <p className="hero-rise hero-rise-5 mt-4 text-sm text-primary-foreground/70">
+            Atendimento particular, com recibo para reembolso.
+          </p>
 
           <div className="hero-rise hero-rise-5 mt-6 flex items-start gap-3 text-[13px] leading-relaxed text-primary-foreground/70 md:text-sm">
             <MapPin size={16} className="mt-0.5 flex-shrink-0 text-[var(--color-sage)]" aria-hidden="true" />

@@ -95,7 +95,7 @@ const faq = [
   },
   {
     q: "O atendimento é por convênio?",
-    a: "O atendimento é particular. Emitimos recibo e relatório médico para você solicitar o reembolso ao seu plano de saúde, conforme as regras do seu contrato. Pacientes com os seguros internacionais Cigna e Allianz são atendidos nos hospitais parceiros.",
+    a: "A consulta é particular. Na cirurgia, o seu plano de saúde pode cobrir as despesas hospitalares, e os honorários da equipe cirúrgica são particulares. Emitimos relatório e recibo para você pedir o reembolso ao plano.",
   },
 ];
 
