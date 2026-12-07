@@ -11,7 +11,13 @@ const canonicalHostRedirect = createMiddleware().server(async ({ next, request }
   return next();
 });
 
+const publicHtmlCache = createMiddleware().server(async ({ next, request, serverFnMeta }) => {
+  if (serverFnMeta) return next();
+  const { cachedHtml } = await import("@/lib/html-cache.server");
+  return cachedHtml(request, async () => (await next()).response);
+});
+
 export const startInstance = createStart(() => ({
-  requestMiddleware: [canonicalHostRedirect],
+  requestMiddleware: [canonicalHostRedirect, publicHtmlCache],
   functionMiddleware: [attachSupabaseAuth],
 }));

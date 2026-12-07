@@ -26,6 +26,8 @@ import { YouTubeFacade } from "@/components/YouTubeFacade";
 import { OrganicBg } from "@/components/OrganicBg";
 import { GoogleRatingBadge, GoogleReviewsSection } from "@/components/google-reviews";
 import { getGoogleReviews, type GooglePlacesData } from "@/lib/google-reviews.functions";
+import { reviewsWithinDeadline } from "@/lib/reviews-loading";
+import { useGoogleReviews } from "@/hooks/use-google-reviews";
 
 const SITE_URL = "https://vesicula.dreronqueiroz.com.br";
 const PAGE_TITLE = "Cirurgia de Vesícula em Brasília | Dr. Eron Queiroz";
@@ -34,7 +36,7 @@ const PAGE_DESCRIPTION =
 
 export const Route = createFileRoute("/")({
   component: Index,
-  loader: () => getGoogleReviews().catch(() => null),
+  loader: () => reviewsWithinDeadline(getGoogleReviews),
   head: () => ({
     meta: [
       { title: PAGE_TITLE },
@@ -152,7 +154,7 @@ const recoveryTimeline = [
 ];
 
 function Index() {
-  const data = Route.useLoaderData();
+  const data = useGoogleReviews(Route.useLoaderData());
 
   return (
     <>

@@ -3,9 +3,12 @@ import { AlertCircle, Check } from "lucide-react";
 import portrait480 from "@/assets/dr-eron-portrait-480.webp.asset.json";
 import portrait720 from "@/assets/dr-eron-portrait-720.webp.asset.json";
 import portrait1200 from "@/assets/dr-eron-portrait-1200.webp.asset.json";
-import tiposDeHernia from "@/assets/tipos-de-hernia.jpg.asset.json";
-import comoAHerniaSeForma from "@/assets/como-a-hernia-se-forma.jpg.asset.json";
-import diastaseComparativo from "@/assets/diastase-comparativo.jpg.asset.json";
+import tiposDeHernia from "@/assets/tipos-de-hernia-1400.webp.asset.json";
+import tiposDeHerniaMobile from "@/assets/tipos-de-hernia-700.webp.asset.json";
+import comoAHerniaSeForma from "@/assets/como-a-hernia-se-forma-1400.webp.asset.json";
+import comoAHerniaSeFormaMobile from "@/assets/como-a-hernia-se-forma-700.webp.asset.json";
+import diastaseComparativo from "@/assets/diastase-comparativo-1400.webp.asset.json";
+import diastaseComparativoMobile from "@/assets/diastase-comparativo-700.webp.asset.json";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { GoogleRatingBadge, GoogleReviewsSection } from "@/components/google-reviews";
@@ -22,6 +25,8 @@ import {
 } from "@/components/specialty-page";
 import { WA_AVALIACAO, WA_DIASTASE, trackWhatsApp } from "@/lib/hernia-config";
 import { getGoogleReviews } from "@/lib/google-reviews.functions";
+import { reviewsWithinDeadline } from "@/lib/reviews-loading";
+import { useGoogleReviews } from "@/hooks/use-google-reviews";
 
 const TITLE = "Hérnia e Diástase em Brasília: Avaliação e Cirurgia | Dr. Eron Queiroz";
 const DESCRIPTION =
@@ -173,7 +178,7 @@ const JSON_LD = {
 };
 
 export const Route = createFileRoute("/hernia")({
-  loader: () => getGoogleReviews().catch(() => null),
+  loader: () => reviewsWithinDeadline(getGoogleReviews),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -209,7 +214,7 @@ export const Route = createFileRoute("/hernia")({
 });
 
 function HerniaPage() {
-  const data = Route.useLoaderData();
+  const data = useGoogleReviews(Route.useLoaderData());
 
   return (
     <>
@@ -252,6 +257,8 @@ function HerniaPage() {
             </div>
             <img
               src={comoAHerniaSeForma.url}
+              srcSet={`${comoAHerniaSeFormaMobile.url} 700w, ${comoAHerniaSeForma.url} 1400w`}
+              sizes="(min-width: 1280px) 540px, (min-width: 768px) 90vw, calc(100vw - 48px)"
               alt="Ilustração da parede abdominal íntegra e com hérnia"
               width={1400}
               height={929}
@@ -267,6 +274,8 @@ function HerniaPage() {
           <H2>Quais são os tipos de hérnia?</H2>
           <img
             src={tiposDeHernia.url}
+            srcSet={`${tiposDeHerniaMobile.url} 700w, ${tiposDeHernia.url} 1400w`}
+            sizes="(min-width: 1024px) 896px, (min-width: 768px) 90vw, calc(100vw - 48px)"
             alt="Ilustração dos locais mais comuns de hérnia: epigástrica, umbilical e inguinal"
             width={1400}
             height={929}
@@ -510,6 +519,8 @@ function HerniaPage() {
           </P>
           <img
             src={diastaseComparativo.url}
+            srcSet={`${diastaseComparativoMobile.url} 700w, ${diastaseComparativo.url} 1400w`}
+            sizes="(min-width: 1024px) 896px, (min-width: 768px) 90vw, calc(100vw - 48px)"
             alt="Comparação entre músculos retos abdominais normais e com diástase"
             width={1400}
             height={929}

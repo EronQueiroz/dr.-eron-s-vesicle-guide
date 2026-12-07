@@ -28,7 +28,7 @@ export function formatGoogleRating(rating: number) {
 }
 
 export function GoogleRatingBadge({ data }: { data: GooglePlacesData | null | undefined }) {
-  if (!hasGoogleRating(data)) return null;
+  if (!hasGoogleRating(data)) return <div className="mt-8 min-h-[42px]" aria-hidden="true" />;
 
   return (
     <div className="hero-rise hero-rise-5 mt-8 inline-flex items-center gap-3 rounded-full border border-primary-foreground/15 bg-primary-foreground/[0.06] px-4 py-2 backdrop-blur-sm">

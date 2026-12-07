@@ -16,10 +16,13 @@ import {
   WaButton,
   CheckList,
 } from "@/components/specialty-page";
-import ilustracao from "@/assets/refluxo-ilustracao.jpg";
-import comparativoEnviado from "@/assets/refluxo-comparativo-enviado.png.asset.json";
+import ilustracao from "@/assets/refluxo-ilustracao-1400.webp.asset.json";
+import ilustracaoMobile from "@/assets/refluxo-ilustracao-700.webp.asset.json";
+import comparativoEnviado from "@/assets/refluxo-comparativo-enviado-1400.webp.asset.json";
 import { WA_AVALIACAO, trackWhatsApp, waLink } from "@/lib/refluxo-config";
 import { getGoogleReviews } from "@/lib/google-reviews.functions";
+import { reviewsWithinDeadline } from "@/lib/reviews-loading";
+import { useGoogleReviews } from "@/hooks/use-google-reviews";
 
 const TITLE = "Refluxo em Brasília: Tratamento e Cirurgia | Dr. Eron Queiroz";
 const DESCRIPTION =
@@ -116,7 +119,7 @@ const JSON_LD = {
 };
 
 export const Route = createFileRoute("/refluxo")({
-  loader: () => getGoogleReviews().catch(() => null),
+  loader: () => reviewsWithinDeadline(getGoogleReviews),
   head: () => ({
     meta: [
       { title: TITLE },
@@ -154,7 +157,7 @@ export const Route = createFileRoute("/refluxo")({
 /* ---------- página ---------- */
 
 function RefluxoPage() {
-  const data = Route.useLoaderData();
+  const data = useGoogleReviews(Route.useLoaderData());
 
   return (
     <>
@@ -194,10 +197,12 @@ function RefluxoPage() {
           </div>
           <figure className="min-w-0 overflow-hidden rounded-2xl border border-border bg-background">
             <img
-              src={ilustracao}
+              src={ilustracao.url}
+              srcSet={`${ilustracaoMobile.url} 700w, ${ilustracao.url} 1400w`}
+              sizes="(min-width: 1280px) 540px, (min-width: 768px) 90vw, calc(100vw - 48px)"
               alt="Ilustração do esôfago e do estômago mostrando o conteúdo do estômago voltando para o esôfago pelo esfíncter esofágico inferior, abaixo do diafragma"
-              width={1600}
-              height={1008}
+              width={1400}
+              height={882}
               loading="lazy"
               decoding="async"
               className="h-auto w-full object-contain"
@@ -357,6 +362,8 @@ function RefluxoPage() {
           </div>
           <img
             src={comparativoEnviado.url}
+            srcSet={`${comparativoEnviado.url} 635w`}
+            sizes="(min-width: 1280px) 480px, (min-width: 768px) 635px, calc(100vw - 48px)"
             alt="Ilustração educativa comparando um estômago saudável, com esfíncter fechado, e um estômago com refluxo, com esfíncter aberto, identificando o esôfago e o estômago."
             width={635}
             height={679}

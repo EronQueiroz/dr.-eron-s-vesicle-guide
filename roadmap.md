@@ -28,3 +28,10 @@
 - [x] Acrescentar atendimento particular e reembolso no topo e no FAQ de hérnia e refluxo.
 - [x] Substituir as duas referências a hospitais credenciados na vesícula.
 - [x] Conferir textos visíveis, FAQPage e ausência de alterações em links, rastreamento e avaliações.
+
+# Velocidade sem mudanças de conteúdo
+
+- [x] Aplicar cache seguro do HTML por host e caminho, sem parâmetros e após os redirecionamentos.
+- [x] Limitar a espera das avaliações a 300 ms, compartilhar cache em memória e preservar o espaço do selo.
+- [x] Converter as cinco ilustrações para WebP com versões menores, sem alterar a foto principal.
+- [x] Executar testes e conferir as três páginas no computador e no celular.
