@@ -21,3 +21,10 @@
 - [x] Carregar e exibir os mesmos dados em hérnia e refluxo, ocultando os blocos sem dados.
 - [x] Testar as regras de exibição e conferir desktop, celular e SSR.
 - [x] Manter o JSON-LD da vesícula inalterado para não ampliar o carregamento global de dados.
+
+# Correções de texto nas três páginas
+
+- [x] Atualizar hospitais e respostas do FAQ do refluxo, removendo a pergunta de custo.
+- [x] Acrescentar atendimento particular e reembolso no topo e no FAQ de hérnia e refluxo.
+- [x] Substituir as duas referências a hospitais credenciados na vesícula.
+- [x] Conferir textos visíveis, FAQPage e ausência de alterações em links, rastreamento e avaliações.

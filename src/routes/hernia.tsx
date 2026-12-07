@@ -93,6 +93,10 @@ const faq = [
     q: "Onde o Dr. Eron atende?",
     a: "No Edifício Santos Dumont Medical Center, SHIS QI 1, Bloco B, Sala 010-7, Lago Sul, Brasília-DF. Os procedimentos são realizados em hospitais de referência de Brasília, como o Sírio-Libanês e o DF Star, entre outros.",
   },
+  {
+    q: "O atendimento é por convênio?",
+    a: "O atendimento é particular. Emitimos recibo e relatório médico para você solicitar o reembolso ao seu plano de saúde, conforme as regras do seu contrato. Pacientes com os seguros internacionais Cigna e Allianz são atendidos nos hospitais parceiros.",
+  },
 ];
 
 const physician = {
@@ -217,7 +221,14 @@ function HerniaPage() {
           text="Um caroço na virilha, no umbigo ou em cima de uma cicatriz, que aparece quando você faz força e some quando deita. Às vezes dói, às vezes só incomoda. Ou uma barriga que continua alta no meio, mesmo depois de emagrecer e treinar. Aqui você entende o que é hérnia, o que é diástase e como é tomada a decisão de tratar."
           whatsappHref={WA_AVALIACAO}
           onTrack={trackWhatsApp} preserveHref
-          reviewsBadge={<GoogleRatingBadge data={data} />}
+          reviewsBadge={
+            <>
+              <GoogleRatingBadge data={data} />
+              <p className="hero-rise hero-rise-5 mt-4 text-sm text-primary-foreground/70">
+                Atendimento particular, com recibo para reembolso.
+              </p>
+            </>
+          }
           highlights={[
             "Cirurgia robótica e videolaparoscópica",
             "Procedimentos em hospitais de referência de Brasília",

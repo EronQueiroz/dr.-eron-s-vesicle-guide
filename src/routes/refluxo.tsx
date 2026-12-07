@@ -33,15 +33,15 @@ const faq = [
   { q: "Refluxo tem cura?", a: "O refluxo pode ser controlado na maioria dos casos. Mudanças de hábito e medicamentos resolvem os sintomas de muitas pessoas, e a cirurgia corrige o mecanismo da válvula quando há indicação. O tratamento ideal depende da causa e de cada paciente." },
   { q: "Quando o refluxo precisa de cirurgia?", a: "A cirurgia pode ser indicada quando os sintomas continuam mesmo com o tratamento correto, quando há hérnia de hiato relevante, complicações no esôfago ou quando o paciente não deseja usar medicamento por longo prazo. A indicação é sempre individual." },
   { q: "Posso tomar remédio para refluxo para sempre?", a: "O uso prolongado de medicamentos deve ser sempre acompanhado por um médico, que avalia a dose, o tempo de uso e as alternativas. Quem usa remédio há anos sem controle completo dos sintomas pode se beneficiar de uma nova avaliação." },
-  { q: "Qual médico trata refluxo?", a: "O gastroenterologista acompanha o tratamento clínico. O cirurgião do aparelho digestivo avalia e realiza a cirurgia quando há indicação, especialmente em casos com hérnia de hiato. O Dr. Eron atua nas duas frentes." },
+  { q: "Qual médico trata refluxo?", a: "O cirurgião do aparelho digestivo avalia e acompanha o refluxo em todas as fases: confirma o diagnóstico, conduz o tratamento com medicamentos e mudanças de hábitos e, quando há indicação, realiza a cirurgia. O Dr. Eron Queiroz atende tanto os casos de tratamento clínico quanto os cirúrgicos." },
   { q: "A cirurgia de refluxo é feita por vídeo?", a: "Na maioria dos casos, sim. A fundoplicatura costuma ser feita por videolaparoscopia, com pequenas incisões. Em casos selecionados, pode ser feita por cirurgia robótica." },
   { q: "Qual a diferença entre cirurgia robótica e videolaparoscopia para refluxo?", a: "As duas são minimamente invasivas. Na robótica, o cirurgião comanda braços robóticos com visão 3D ampliada, o que pode ajudar em casos mais complexos, como hérnias de hiato grandes ou reoperações. A escolha é feita junto com o paciente." },
   { q: "Quanto tempo de recuperação depois da cirurgia de refluxo?", a: "Em geral, a internação é de 1 a 2 dias, com alimentação líquida e pastosa nas primeiras semanas e retorno gradual às atividades leves. O tempo exato varia de pessoa para pessoa." },
   { q: "Pessoas acima de 70 anos podem operar refluxo?", a: "A idade, sozinha, não impede a cirurgia. O que define a indicação é a avaliação da saúde geral, dos riscos e dos benefícios esperados para cada paciente, com planejamento específico para a recuperação." },
   { q: "Hérnia de hiato sempre precisa de cirurgia?", a: "Não. Hérnias pequenas e com poucos sintomas costumam ser acompanhadas com tratamento clínico. A cirurgia é considerada em hérnias maiores, sintomáticas ou com complicações." },
-  { q: "Quanto custa a cirurgia de refluxo em Brasília?", a: "O valor depende da técnica, do hospital e da necessidade de corrigir hérnia de hiato. Depois da consulta e dos exames, o paciente recebe um orçamento detalhado antes de decidir." },
+  { q: "O atendimento é por convênio?", a: "O atendimento é particular. Emitimos recibo e relatório médico para você solicitar o reembolso ao seu plano de saúde, conforme as regras do seu contrato. Pacientes com os seguros internacionais Cigna e Allianz são atendidos nos hospitais parceiros." },
   { q: "O Dr. Eron atende seguros internacionais?", a: "Sim. Pacientes com seguros internacionais e de embaixadas são atendidos em Brasília: Cigna no Hospital DF Star e no Sírio-Libanês, e Allianz no Sírio-Libanês e no Hospital Brasília." },
-  { q: "Onde o Dr. Eron atende?", a: "No Edifício Santos Dumont Medical Center, SHIS QI 1, Bloco B, Sala 010-7, Lago Sul, Brasília-DF. As cirurgias são realizadas nos hospitais Sírio-Libanês e DF Star. Também há atendimento online." },
+  { q: "Onde o Dr. Eron atende?", a: "No Edifício Santos Dumont Medical Center, SHIS QI 1, Bloco B, Sala 010-7, Lago Sul, Brasília-DF. As cirurgias são realizadas em hospitais de referência de Brasília, como o Sírio-Libanês e o DF Star, entre outros. Também há atendimento online." },
 ];
 
 const physician = {
@@ -166,8 +166,15 @@ function RefluxoPage() {
           text="Azia que volta toda semana, queimação que acorda à noite, pigarro que não passa. Quando o refluxo vira rotina, ele merece uma avaliação cuidadosa, e não adaptação. Aqui você entende o que está acontecendo e quais caminhos de tratamento existem."
           whatsappHref={WA_AVALIACAO}
           onTrack={trackWhatsApp}
-          reviewsBadge={<GoogleRatingBadge data={data} />}
-          highlights={["Cirurgia robótica e videolaparoscópica", "Atendimento no Hospital Sírio-Libanês e no DF Star"]}
+          reviewsBadge={
+            <>
+              <GoogleRatingBadge data={data} />
+              <p className="hero-rise hero-rise-5 mt-4 text-sm text-primary-foreground/70">
+                Atendimento particular, com recibo para reembolso.
+              </p>
+            </>
+          }
+          highlights={["Cirurgia robótica e videolaparoscópica", "Cirurgias em hospitais de referência de Brasília"]}
         />
 
         {/* 2. O que é */}
@@ -488,7 +495,7 @@ function RefluxoPage() {
         {/* 9. Sobre o Dr. Eron */}
         <DoctorSection
           intro="Dr. Eron Barbosa de Queiroz é cirurgião do aparelho digestivo em Brasília (CRM-DF 26024, RQE 17127 e 17279), com atuação em cirurgia de refluxo, hérnia de hiato, vesícula e hérnias abdominais por videolaparoscopia e cirurgia robótica."
-          hospitals="Atende no consultório do Lago Sul e opera nos hospitais Sírio-Libanês e DF Star, em Brasília."
+          hospitals="Atende no consultório do Lago Sul e realiza os procedimentos em hospitais de referência de Brasília, como o Sírio-Libanês e o DF Star, entre outros."
         />
 
         {/* 9.1 Avaliações */}

@@ -100,7 +100,7 @@ const faqItems = [
   },
   {
     q: "Em qual hospital a cirurgia é realizada em Brasília?",
-    a: "O Dr. Eron Queiroz realiza procedimentos em hospitais credenciados em Brasília/DF com estrutura cirúrgica de alto padrão. A definição do hospital ocorre durante a consulta, considerando perfil do paciente, complexidade do caso e preferências individuais.",
+    a: "O Dr. Eron Queiroz realiza os procedimentos em hospitais de referência de Brasília/DF com estrutura cirúrgica de alto padrão. A definição do hospital ocorre durante a consulta, considerando perfil do paciente, complexidade do caso e preferências individuais.",
   },
   {
     q: "Qual a diferença de fazer particular em relação ao convênio?",
@@ -571,7 +571,7 @@ function Index() {
                 </ul>
 
                 <p className="mt-6 text-[15px] font-semibold text-[var(--color-sage)]">
-                  Credenciado em hospitais de referência em Brasília/DF.
+                  Opera em hospitais de referência de Brasília/DF.
                 </p>
 
                 <blockquote
