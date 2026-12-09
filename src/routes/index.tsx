@@ -25,6 +25,7 @@ import { Reveal } from "@/components/Reveal";
 import { YouTubeFacade } from "@/components/YouTubeFacade";
 import { OrganicBg } from "@/components/OrganicBg";
 import { GoogleRatingBadge, GoogleReviewsSection } from "@/components/google-reviews";
+import { WaButton } from "@/components/specialty-page";
 import { getGoogleReviews, type GooglePlacesData } from "@/lib/google-reviews.functions";
 import { reviewsWithinDeadline } from "@/lib/reviews-loading";
 import { useGoogleReviews } from "@/hooks/use-google-reviews";
@@ -807,6 +808,21 @@ function HeroSection({ data }: { data: GooglePlacesData | null }) {
           <p className="measure hero-rise hero-rise-4 mt-6 text-base leading-[1.7] text-primary-foreground/85 md:text-[1.0625rem]">
             Cada caso de vesícula tem uma história diferente. Antes de qualquer decisão cirúrgica, o Dr. Eron Queiroz avalia seus exames, seus sintomas e seu histórico. Explica exatamente o que está acontecendo e quais são suas opções.
           </p>
+
+          <div className="hero-rise hero-rise-5 mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+            <WaButton
+              href={WHATSAPP_URL}
+              origem="hero"
+              onTrack={(origem) => {
+                if (typeof window !== "undefined") {
+                  window.dataLayer = window.dataLayer || [];
+                  window.dataLayer.push({ event: "whatsapp_click", origem });
+                }
+              }}
+            >
+              Agendar avaliação pelo WhatsApp
+            </WaButton>
+          </div>
 
           {/* Selo de prova social — Google reviews ao vivo */}
           <GoogleRatingBadge data={data} />
