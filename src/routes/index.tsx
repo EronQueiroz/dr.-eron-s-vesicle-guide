@@ -419,6 +419,41 @@ function Index() {
           </Reveal>
         </section>
 
+        {/* Minilaparoscopia */}
+        <section className="bg-background">
+          <Reveal className="mx-auto max-w-6xl px-6 py-20 lg:px-8 md:py-28">
+            <div className="max-w-3xl">
+              <span className="sage-rule mb-6" aria-hidden="true" />
+              <h2 className="text-[1.65rem] font-extrabold text-primary sm:text-3xl md:text-[2.1rem]">
+                Minilaparoscopia: a mesma cirurgia, com incisões ainda menores
+              </h2>
+              <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+                A minilaparoscopia é uma variação da cirurgia por vídeo que utiliza instrumentos de menor calibre do que os da laparoscopia convencional. Com isso, algumas das incisões podem ser menores.
+              </p>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+                Ela não é indicada para todos os casos. A escolha da técnica depende das condições clínicas de cada paciente, das características da doença e de aspectos técnicos do procedimento.
+              </p>
+              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+                Na consulta, o Dr. Eron Queiroz avalia os exames e o histórico, explica quais técnicas se aplicam ao seu caso e esclarece as dúvidas sobre a cirurgia, as incisões e a recuperação.
+              </p>
+              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+                <WaButton
+                  href={WHATSAPP_URL}
+                  origem="minilaparoscopia"
+                  onTrack={(origem) => {
+                    if (typeof window !== "undefined") {
+                      window.dataLayer = window.dataLayer || [];
+                      window.dataLayer.push({ event: "whatsapp_click", origem });
+                    }
+                  }}
+                >
+                  Agendar avaliação pelo WhatsApp
+                </WaButton>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
         {/* SEÇÃO 6 — Idosos (bloco azul marinho — mesma identidade da página atual) */}
         <section className="bg-primary text-primary-foreground">
           <div className="mx-auto max-w-5xl px-6 py-20 lg:px-8 md:py-28">
