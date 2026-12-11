@@ -633,6 +633,48 @@ function HerniaPage() {
           </div>
         </Section>
 
+        {/* 13.5 — Como funciona o atendimento */}
+        <Section tone="white">
+          <H2>Como funciona o atendimento</H2>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {[
+              {
+                n: "1",
+                t: "Consulta de avaliação",
+                p: "O primeiro passo é sempre a consulta com o Dr. Eron, presencial no Lago Sul ou por teleconsulta. Nela ele examina o seu caso, analisa os exames e responde às suas dúvidas.",
+              },
+              {
+                n: "2",
+                t: "Indicação e planejamento",
+                p: "Depois da avaliação, o Dr. Eron explica se a cirurgia é indicada, qual técnica faz sentido para você e em qual hospital ela pode ser realizada. O orçamento da cirurgia é feito nesta etapa, porque depende desses três pontos.",
+              },
+              {
+                n: "3",
+                t: "Cirurgia e acompanhamento",
+                p: "As cirurgias são realizadas em hospitais de referência de Brasília, como o Sírio-Libanês e o DF Star, entre outros, com acompanhamento do Dr. Eron antes e depois do procedimento.",
+              },
+            ].map((step) => (
+              <div key={step.n} className="rounded-2xl border border-border bg-card p-6 md:p-8">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary font-serif-display text-xl text-gold">
+                  {step.n}
+                </span>
+                <h3 className="mt-5 text-xl">{step.t}</h3>
+                <p className="mt-3 text-lg leading-relaxed text-foreground/85">{step.p}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 [&>a]:w-full [&>a]:px-4 [&>a]:text-base [&_svg]:shrink-0 sm:[&>a]:w-auto sm:[&>a]:px-8 sm:[&>a]:text-lg">
+            <WaButton
+              href={WA_AVALIACAO}
+              origem="secao_como_funciona"
+              onTrack={trackWhatsApp}
+              preserveHref
+            >
+              Agendar consulta de avaliação
+            </WaButton>
+          </div>
+        </Section>
+
         {/* 14. Fechamento */}
         <ClosingSection
           text="Cada hérnia e cada diástase tem um tamanho e um ritmo. Na consulta, o Dr. Eron examina, vê os exames que você já tem e explica com clareza se o caminho é acompanhar ou operar, e o que esperar da recuperação."

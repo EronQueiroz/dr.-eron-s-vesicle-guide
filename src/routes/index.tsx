@@ -703,6 +703,57 @@ function Index() {
           </div>
         </section>
 
+        {/* SEÇÃO 11.6 — Como funciona o atendimento */}
+        <section className="cv-auto bg-background">
+          <Reveal className="mx-auto max-w-6xl px-6 py-20 lg:px-8 md:py-28">
+            <span className="sage-rule mb-6" aria-hidden="true" />
+            <h2 className="text-[1.65rem] font-extrabold text-primary sm:text-3xl md:text-[2.1rem]">
+              Como funciona o atendimento
+            </h2>
+            <ol className="mt-12 grid gap-6 md:grid-cols-3">
+              {[
+                {
+                  n: "1",
+                  t: "Consulta de avaliação",
+                  p: "O primeiro passo é sempre a consulta com o Dr. Eron, presencial no Lago Sul ou por teleconsulta. Nela ele examina o seu caso, analisa os exames e responde às suas dúvidas.",
+                },
+                {
+                  n: "2",
+                  t: "Indicação e planejamento",
+                  p: "Depois da avaliação, o Dr. Eron explica se a cirurgia é indicada, qual técnica faz sentido para você e em qual hospital ela pode ser realizada. O orçamento da cirurgia é feito nesta etapa, porque depende desses três pontos.",
+                },
+                {
+                  n: "3",
+                  t: "Cirurgia e acompanhamento",
+                  p: "As cirurgias são realizadas em hospitais de referência de Brasília, como o Sírio-Libanês e o DF Star, entre outros, com acompanhamento do Dr. Eron antes e depois do procedimento.",
+                },
+              ].map((step) => (
+                <li key={step.n} className="rounded-2xl border border-border bg-card p-6 md:p-8">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary font-serif-display text-xl text-gold">
+                    {step.n}
+                  </span>
+                  <h3 className="mt-5 text-xl font-extrabold text-primary">{step.t}</h3>
+                  <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{step.p}</p>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
+              <WaButton
+                href={WHATSAPP_URL}
+                origem="secao_como_funciona"
+                onTrack={(origem) => {
+                  if (typeof window !== "undefined") {
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({ event: "whatsapp_click", origem });
+                  }
+                }}
+              >
+                Agendar consulta de avaliação
+              </WaButton>
+            </div>
+          </Reveal>
+        </section>
+
         {/* SEÇÃO 12 — Contato */}
         <section className="bg-primary text-primary-foreground">
           <div className="mx-auto max-w-3xl px-6 py-20 lg:px-8 md:py-28 text-center">
