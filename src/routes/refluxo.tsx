@@ -530,7 +530,7 @@ function RefluxoPage() {
 
         {/* 12. CTA final e rodapé */}
         <ClosingSection
-          text="Cada refluxo tem uma causa, e cada pessoa tem uma rotina. Na consulta, o Dr. Eron avalia os sintomas, os exames que você já tem e explica com clareza os caminhos possíveis, incluindo o que esperar de custo e de recuperação."
+          text="Cada refluxo tem uma causa, e cada pessoa tem uma rotina. Na consulta, o Dr. Eron avalia os sintomas, os exames que você já tem e explica com clareza os caminhos possíveis e o que esperar da recuperação."
           whatsappHref={WA_AVALIACAO}
           onTrack={trackWhatsApp}
           reviewInfo={REVIEW_INFO}
