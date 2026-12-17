@@ -492,7 +492,7 @@ function HerniaPage() {
             headers={["Técnica", "Como é feita", "Para quem"]}
             rows={[
               ["Videolaparoscopia", "Pequenas incisões, com câmera e pinças", "Hérnias inguinais, inclusive dos dois lados, e casos selecionados de hérnia umbilical e incisional"],
-              ["Cirurgia robótica", "O cirurgião comanda braços robóticos com visão em 3D ampliada", "Casos selecionados, como hérnias incisionais, maiores ou que voltaram"],
+              ["Cirurgia robótica", "O cirurgião comanda braços robóticos com visão em 3D ampliada", "Hérnias inguinais, incisionais e ventrais, conforme a avaliação de cada caso"],
               ["Cirurgia aberta", "Incisão sobre a hérnia", "Hérnias umbilicais pequenas e situações específicas"],
             ]}
           />
