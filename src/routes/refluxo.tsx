@@ -34,6 +34,7 @@ const REVIEW_INFO: { date: string } | null = null;
 
 const faq = [
   { q: "Refluxo tem cura?", a: "O refluxo pode ser controlado na maioria dos casos. Mudanças de hábito e medicamentos resolvem os sintomas de muitas pessoas, e a cirurgia corrige o mecanismo da válvula quando há indicação. O tratamento ideal depende da causa e de cada paciente." },
+  { q: "Gastrite e refluxo são a mesma coisa?", a: "Não. A gastrite é uma inflamação da parede do estômago. No refluxo, o conteúdo do estômago volta para o esôfago. Os sintomas podem se confundir, e as duas condições podem aparecer na mesma pessoa. A avaliação médica, com os exames indicados em cada caso, ajuda a diferenciar. O Dr. Eron acompanha os dois casos, inclusive quando não há necessidade de cirurgia." },
   { q: "Quando o refluxo precisa de cirurgia?", a: "A cirurgia pode ser indicada quando os sintomas continuam mesmo com o tratamento correto, quando há hérnia de hiato relevante, complicações no esôfago ou quando o paciente não deseja usar medicamento por longo prazo. A indicação é sempre individual." },
   { q: "Posso tomar remédio para refluxo para sempre?", a: "O uso prolongado de medicamentos deve ser sempre acompanhado por um médico, que avalia a dose, o tempo de uso e as alternativas. Quem usa remédio há anos sem controle completo dos sintomas pode se beneficiar de uma nova avaliação." },
   { q: "Qual médico trata refluxo?", a: "O cirurgião do aparelho digestivo avalia e acompanha o refluxo em todas as fases: confirma o diagnóstico, conduz o tratamento com medicamentos e mudanças de hábitos e, quando há indicação, realiza a cirurgia. O Dr. Eron Queiroz atende tanto os casos de tratamento clínico quanto os cirúrgicos." },
@@ -166,7 +167,7 @@ function RefluxoPage() {
         <Hero
           title="Refluxo gastroesofágico (DRGE) em Brasília:"
           highlightedTitle="sintomas, diagnóstico e tratamento"
-          text="Azia que volta toda semana, queimação que acorda à noite, pigarro que não passa. Quando o refluxo vira rotina, ele merece uma avaliação cuidadosa, e não adaptação. Aqui você entende o que está acontecendo e quais caminhos de tratamento existem."
+          text="Azia que volta toda semana, queimação que acorda à noite, pigarro que não passa. Quando o refluxo vira rotina, ele merece uma avaliação cuidadosa, e não adaptação. Aqui você entende o que está acontecendo e quais caminhos de tratamento existem. O Dr. Eron também atende pacientes com gastrite."
           whatsappHref={WA_AVALIACAO}
           onTrack={trackWhatsApp}
           reviewsBadge={
